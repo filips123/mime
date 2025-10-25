@@ -138,7 +138,7 @@ impl Mime {
     }
 
     #[inline]
-    pub fn params(&self) -> Params {
+    pub fn params(&'_ self) -> Params<'_> {
         let inner = match self.params {
             ParamSource::Utf8(_) => ParamsInner::Utf8,
             ParamSource::One(_, a) => ParamsInner::Inlined(&self.source, Inline::One(a)),
